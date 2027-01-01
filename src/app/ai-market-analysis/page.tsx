@@ -1,0 +1,241 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import PageHero from "@/components/PageHero";
+import FeatureBoard from "@/components/FeatureBoard";
+import ToolsStrip from "@/components/ToolsStrip";
+import CtaBand from "@/components/CtaBand";
+import Reveal from "@/components/Reveal";
+import Faq from "@/components/Faq";
+import { IconCheck, IconArrow, IconChart } from "@/components/icons";
+
+export const metadata: Metadata = {
+  title: "AI Market Analysis | Read Markets In Plain Words",
+  description:
+    "Immediate Connect AI market analysis scans trend direction, momentum, and volatility across your watchlist and explains it in plain words, so you trade with context instead of guesswork.",
+  keywords: [
+    "AI market analysis",
+    "Immediate Connect",
+    "AI trading analysis",
+    "market trend analysis",
+    "crypto market analysis AI",
+    "stock market analysis tools",
+  ],
+  alternates: { canonical: "https://immediateconnect.biz/ai-market-analysis" },
+};
+
+const whatItDoes = [
+  "Scans price movement, volume, and momentum across your watchlist in one pass",
+  "Summarizes trend direction and market conditions in plain words",
+  "Flags shifting conditions so you can adapt instead of reacting late",
+  "Turns a daily market read into minutes instead of hours",
+];
+
+const steps = [
+  {
+    n: "01",
+    title: "Pick Your Markets",
+    text: "Add the instruments you care about to your watchlist. Crypto, stocks, forex, whatever you trade.",
+  },
+  {
+    n: "02",
+    title: "Let The AI Read The Room",
+    text: "Immediate Connect checks price action, trend strength, and momentum across your watchlist and summarizes what it sees.",
+  },
+  {
+    n: "03",
+    title: "Trade With Context",
+    text: "Open your dashboard for a plain-language market read you can actually use before each trading session.",
+  },
+];
+
+const benefits = [
+  {
+    title: "Catch Trend Shifts Early",
+    text: "Markets change fast. A clear daily read helps you notice when conditions turn before your positions pay the price.",
+  },
+  {
+    title: "Compare Markets At A Glance",
+    text: "See which instruments are trending and which are choppy, so your attention goes where the opportunity is.",
+  },
+  {
+    title: "Cut Emotional Decisions",
+    text: "When the AI summary disagrees with your impulse, that pause can save you from a rushed, expensive entry.",
+  },
+  {
+    title: "Build A Daily Routine",
+    text: "Five minutes of analysis before you trade keeps you grounded in what's happening, not what you hope happens.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Does AI Market Analysis Predict The Future?",
+    a: "No. It reads current conditions and recent history and explains them clearly. Markets can always surprise you, so treat every read as context, not certainty.",
+  },
+  {
+    q: "Do I Need Technical Knowledge To Use It?",
+    a: "No. Findings come with plain-language explanations, so beginners get value from day one and experienced traders save time.",
+  },
+  {
+    q: "Which Markets Can It Analyze?",
+    a: "Popular crypto, stock, forex, index, and commodity markets. Your dashboard lists exactly what's available in your region.",
+  },
+];
+
+export default function AiMarketAnalysisPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Platform Tool 01"
+        title={
+          <>
+            AI Market <span className="gradient-text">Analysis</span>
+          </>
+        }
+        sub="Know what the market is doing before you act. Immediate Connect reads market conditions and explains them in plain words, so you trade with context instead of guesswork."
+        ctaText="Start Analyzing Free"
+        ctaHref="/#signup"
+        secondaryText="See All Tools"
+        secondaryHref="/#features"
+        visual={
+          <FeatureBoard
+            icon={<IconChart className="h-7 w-7" />}
+            metric="Bullish"
+            metricLabel="BTC/USD · AI Market Read"
+            chips={[
+              { label: "Trend", value: "Up", tone: "green" },
+              { label: "Momentum", value: "Rising", tone: "green" },
+              { label: "Volatility", value: "Moderate", tone: "amber" },
+              { label: "Watchlist", value: "14 Markets", tone: "cyan" },
+            ]}
+          />
+        }
+      />
+      <ToolsStrip active="/ai-market-analysis" />
+
+      <section className="border-t border-white/10 bg-panel py-24 text-white lg:py-28">
+        <div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <Reveal>
+            <p className="eyebrow text-cyan-glow">
+              <span className="h-px w-8 bg-gradient-to-r from-electric-500 to-cyan-glow" />
+              What It Does
+            </p>
+            <h2 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+              A Market Read You Can Actually Use
+            </h2>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-white/65">
+              Most traders open their charts with no idea what the broader market is doing. AI market analysis fixes
+              that in minutes, not hours.
+            </p>
+          </Reveal>
+          <Reveal delay={120}>
+            <ul className="space-y-6">
+              {whatItDoes.map((item) => (
+                <li key={item} className="flex items-start gap-4 border-t border-white/10 pt-6 first:border-t-0 first:pt-0">
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-electric-600 to-cyan-glow text-white">
+                    <IconCheck className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="text-sm leading-relaxed text-white/70 sm:text-base">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="border-t border-white/10 bg-ink py-24 text-white lg:py-28">
+        <div className="container-x">
+          <Reveal>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="eyebrow justify-center text-cyan-glow">
+                <span className="h-px w-8 bg-gradient-to-r from-electric-500 to-cyan-glow" />
+                How It Works
+              </p>
+              <h2 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+                From Watchlist To Clear Read In Three Steps
+              </h2>
+            </div>
+          </Reveal>
+          <div className="mx-auto mt-14 grid max-w-4xl gap-10 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <Reveal key={s.n} delay={i * 120}>
+                <div className="text-center">
+                  <span className="font-display text-5xl font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(34,211,238,0.5)]">
+                    {s.n}
+                  </span>
+                  <h3 className="mt-4 font-display text-lg font-bold">{s.title}</h3>
+                  <p className="mx-auto mt-2.5 max-w-[260px] text-sm leading-relaxed text-white/60">{s.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/10 bg-panel py-24 text-white lg:py-28">
+        <div className="container-x">
+          <Reveal>
+            <div className="max-w-2xl">
+              <p className="eyebrow text-cyan-glow">
+                <span className="h-px w-8 bg-gradient-to-r from-electric-500 to-cyan-glow" />
+                Why It Matters
+              </p>
+              <h2 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+                What Better Market Context Gives You
+              </h2>
+            </div>
+          </Reveal>
+          <div className="mt-14 grid gap-x-16 gap-y-12 md:grid-cols-2">
+            {benefits.map((b, i) => (
+              <Reveal key={b.title} delay={i * 90}>
+                <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-electric-600 to-cyan-glow text-white">
+                    <IconCheck className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg font-bold">{b.title}</h3>
+                    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-white/60 sm:text-base">{b.text}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={200}>
+            <div className="mt-14 border-t border-white/10 pt-8">
+              <Link href="/trading-signals" className="group inline-flex items-center gap-3 text-sm font-bold text-cyan-glow transition-colors hover:text-white">
+                Next tool: Smart Trading Signals
+                <IconArrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="border-t border-white/10 bg-ink py-24 text-white lg:py-28">
+        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <Reveal>
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow text-cyan-glow">
+                <span className="h-px w-8 bg-gradient-to-r from-electric-500 to-cyan-glow" />
+                Quick Answers
+              </p>
+              <h2 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+                AI Market Analysis Questions
+              </h2>
+            </div>
+          </Reveal>
+          <Reveal delay={100}>
+            <Faq items={faqs} />
+          </Reveal>
+        </div>
+      </section>
+
+      <CtaBand
+        title="See The Market Before You Trade"
+        sub="Open your free Immediate Connect account and get your first plain-language market read in minutes."
+        ctaText="Start Free Today"
+        note="Trading involves risk. AI analysis is information, not financial advice."
+      />
+    </>
+  );
+}

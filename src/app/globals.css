@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #04070e;
+  --color-panel: #080e1c;
+  --color-panel-2: #0b1224;
+  --color-snow: #f5f8fc;
+  --color-snow-deep: #eef3f9;
+  --color-electric-50: #eff6ff;
+  --color-electric-100: #dbeafe;
+  --color-electric-200: #bfdbfe;
+  --color-electric-300: #93c5fd;
+  --color-electric-400: #60a5fa;
+  --color-electric-500: #3b82f6;
+  --color-electric-600: #2563eb;
+  --color-electric-700: #1d4ed8;
+  --color-cyan-glow: #22d3ee;
+  --color-signal: #34d399;
+  --color-danger: #f87171;
+  --color-gold: #fbbf24;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink font-sans text-white antialiased;
+  }
+  /* safety net: decorative orbs/glows must never cause horizontal scroll */
+  html,
+  body {
+    overflow-x: clip;
+  }
+  ::selection {
+    background-color: #22d3ee;
+    color: #04070e;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-electric-600 to-cyan-glow px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_32px_-8px_rgba(34,211,238,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-8px_rgba(34,211,238,0.7)];
+  }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+  }
+  .btn-primary:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-electric-400/60 hover:bg-white/[0.07];
+  }
+
+  .btn-ghost-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-electric-500/50 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-electric-500/15;
+  }
+
+  /* Glass panel with a soft gradient border (blue -> cyan) */
+  .glass-card {
+    @apply relative rounded-2xl border border-transparent backdrop-blur-md;
+    background:
+      linear-gradient(rgba(10, 16, 32, 0.82), rgba(10, 16, 32, 0.82)) padding-box,
+      linear-gradient(135deg, rgba(59, 130, 246, 0.45), rgba(255, 255, 255, 0.06) 35%, rgba(34, 211, 238, 0.35)) border-box;
+  }
+
+  /* Simpler glass tile without gradient border */
+  .glass-tile {
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.04] backdrop-blur-md;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em];
+  }
+}
+
+/* Fine blueprint grid for section backgrounds */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.grid-bg-light {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* White card for light sections */
+.light-card {
+  @apply rounded-2xl border border-slate-200/90 bg-white shadow-[0_10px_32px_-16px_rgba(15,23,42,0.16)];
+}
+
+/* Soft radial glow orbs */
+.glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-electric-400 via-cyan-glow to-electric-300 bg-clip-text text-transparent;
+}
+
+/* Number ticker digits */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animations */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 1600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes orbDrift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, -30px) scale(1.12);
+  }
+}
+@keyframes candleGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+.marquee-track:hover .animate-marquee {
+  animation-play-state: paused;
+}
+.animate-floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+.animate-pulse-soft {
+  animation: pulseSoft 2.4s ease-in-out infinite;
+}
+.animate-draw {
+  stroke-dasharray: 1600;
+  animation: drawLine 3.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.animate-rise {
+  opacity: 0;
+  animation: riseIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-orb {
+  animation: orbDrift 14s ease-in-out infinite;
+}
+.animate-candle {
+  transform-origin: bottom;
+  animation: candleGrow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* intl-tel-input (phone field) on the dark theme */
+.iti-dark .iti {
+  width: 100%;
+}
+.iti-dark {
+  position: relative;
+  z-index: 1;
+}
+.iti-dark .iti__selected-flag {
+  background: transparent !important;
+  padding: 0 8px 0 0;
+}
+.iti-dark .iti__selected-dial-code {
+  color: #fff;
+}
+.iti-dark .iti__arrow {
+  border-top-color: rgb(255 255 255 / 0.6);
+}
+.iti-dark .iti__arrow--up {
+  border-bottom-color: rgb(255 255 255 / 0.6);
+}
+
+/* country list: always anchored under the field, always on top of the card */
+.iti-dark .iti__country-list {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin-top: 6px;
+  background: #060b16;
+  border: 1px solid #2563eb;
+  color: #fff;
+  width: 100%;
+  max-width: 320px;
+  white-space: normal;
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 70;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+}
+.iti-dark .iti__country.iti__highlight {
+  background: #1d4ed8;
+}
+.iti-dark .iti__dial-code {
+  color: rgb(255 255 255 / 0.5);
+}
+.iti-dark .iti__divider {
+  border-bottom-color: rgb(255 255 255 / 0.1);
+}
+.iti-dark .iti__search-input {
+  background: #060b16;
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.15);
+  border-radius: 8px;
+}
+
+/* touch devices: keep the anchored dropdown under the field, same as desktop */
+.iti-mobile .iti-dark .iti--container,
+.iti-dark .iti--container {
+  position: absolute !important;
+  top: 100% !important;
+  bottom: auto !important;
+  left: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  z-index: 70;
+}
+.iti-mobile .iti-dark .iti__country-list {
+  max-height: 300px !important;
+  width: 100% !important;
+}
+
+/* intl-tel-input on light sections (signup form) */
+.iti-light .iti {
+  width: 100%;
+}
+.iti-light {
+  position: relative;
+  z-index: 1;
+}
+.iti-light .iti__selected-flag {
+  background: transparent !important;
+  padding: 0 8px 0 0;
+}
+.iti-light .iti__selected-dial-code {
+  color: #0f172a;
+}
+.iti-light .iti__arrow {
+  border-top-color: rgb(15 23 42 / 0.6);
+}
+.iti-light .iti__arrow--up {
+  border-bottom-color: rgb(15 23 42 / 0.6);
+}
+.iti-light .iti__country-list {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin-top: 6px;
+  background: #ffffff;
+  border: 1px solid #2563eb;
+  color: #0f172a;
+  width: 100%;
+  max-width: 320px;
+  white-space: normal;
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 70;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
+}
+.iti-light .iti__country.iti__highlight {
+  background: #dbeafe;
+}
+.iti-light .iti__dial-code {
+  color: rgb(15 23 42 / 0.5);
+}
+.iti-light .iti__divider {
+  border-bottom-color: rgb(15 23 42 / 0.1);
+}
+.iti-light .iti__search-input {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgb(15 23 42 / 0.15);
+  border-radius: 8px;
+}
+.iti-mobile .iti-light .iti--container,
+.iti-light .iti--container {
+  position: absolute !important;
+  top: 100% !important;
+  bottom: auto !important;
+  left: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  z-index: 70;
+}
