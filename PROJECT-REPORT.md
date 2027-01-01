@@ -3,7 +3,7 @@
 **Date:** 1 January 2027
 **Live site:** https://immediateconnect.vercel.app
 **GitHub:** https://github.com/Kashifdev8222/immediateconnect
-**Production domain (next step):** https://immediateconnect.biz
+**Production domain:** https://immediateconnect.biz — linked to Vercel, DNS switch pending (currently still serving the old WordPress site)
 
 ---
 
@@ -60,6 +60,7 @@ A complete, new trading platform marketing website for **Immediate Connect** —
 | Repository | github.com/Kashifdev8222/immediateconnect (branch `main`) |
 | Commit author | Kashifdev8222 <kashif.a@zeetech.pro> |
 | Live URL | https://immediateconnect.vercel.app |
+| Production domain | https://immediateconnect.biz (in progress, see section 6) |
 | GTM container | GTM-ND78X9MV |
 | SEO | meta/OG/Twitter tags, JSON-LD Organization, sitemap, robots, Google Search Console verification |
 
@@ -68,8 +69,26 @@ A complete, new trading platform marketing website for **Immediate Connect** —
 2. **Google Fonts fetch at build time** — self-hosted Inter/Sora variable woff2 files (removes rate-limit failures)
 3. **Wrong Vercel framework preset** — `vercel.json` now forces `"framework": "nextjs"` (was erroring with `STATIC_BUILD_NO_OUT_DIR` looking for a `public` folder)
 
-## 6. Next Steps (Recommended)
+## 6. Domain Status: immediateconnect.biz
 
-1. **Connect the production domain** — add `immediateconnect.biz` in Vercel → Domains (DNS handled by Vercel)
-2. **HTTPS/canonical** — already configured in code (canonical URLs point to `https://immediateconnect.biz`)
-3. Optional: connect GTM container events for form submissions
+The domain is connected in Vercel, but **DNS still points to the old WordPress hosting**, so visitors currently see the old site.
+
+**Verified on 1 January 2027:**
+- `immediateconnect.biz` → IP `78.128.76.163`, server `Apache`, serving WordPress (`wp-json` present)
+- The new Next.js site is NOT live on the domain yet
+
+**To complete the switch (do this at the domain registrar / DNS provider):**
+1. Change the nameservers of `immediateconnect.biz` to Vercel DNS:
+   - `ns1.vercel-dns.com`
+   - `ns2.vercel-dns.com`
+2. Alternatively, keep current nameservers and change records:
+   - `A` record `@` → `76.76.21.21`
+   - `CNAME` `www` → `cname.vercel-dns.com`
+3. In Vercel: Project → Settings → Domains → confirm `immediateconnect.biz` shows as valid (and add `www.immediateconnect.biz`)
+4. DNS propagation can take a few minutes to 48 hours
+
+## 7. Remaining Checklist
+
+- [ ] Switch DNS to Vercel (section 6) — old WordPress site will be replaced
+- [ ] Verify `https://immediateconnect.biz` serves the new site after propagation
+- [ ] Optional: connect GTM container events for form submissions
